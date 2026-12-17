@@ -52,7 +52,7 @@ case "$1" in
         ;;
     failed)
         # Failed Syncs (letzte 24h)
-        docker exec -e MYSQL_PWD "$MYSQL_CONTAINER" mysql -u mailcow mailcow -Nse "SELECT COUNT(*) FROM imapsync WHERE (returned_text LIKE '%error%' OR returned_text LIKE '%fail%' OR returned_text LIKE '%died%') AND last_run > DATE_SUB(NOW(), INTERVAL 24 HOUR);" 2>/dev/null || echo 0
+        docker exec -e MYSQL_PWD mailcowdockerized-mysql-mailcow-1 mysql -u mailcow mailcow -Nse "SELECT COUNT(*) FROM imapsync WHERE exit_status != 'EX_OK' AND last_run > DATE_SUB(NOW(), INTERVAL 24 HOUR);" 2>/dev/null || echo 0
         ;;
     never_run)
         # Jobs die noch nie liefen aber aktiv sind
