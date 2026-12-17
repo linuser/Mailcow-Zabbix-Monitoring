@@ -441,7 +441,7 @@ zabbix_export:
         name: Mailcow Boolean
       triggers:
       - uuid: 5c86d0e8aaf941dc880b76ed0340892f
-        expression: last(/Mailcow by Zabbix agent 2/mailcow.tls.https.check)=0
+        expression: last(/Mailcow by Zabbix agent 2/mailcow.tls.https.check)=0 and {$MAILCOW.CHECK.HTTPS}=1
         name: 'Mailcow: HTTPS not reachable'
         priority: HIGH
         manual_close: 'YES'
@@ -465,7 +465,7 @@ zabbix_export:
         name: Mailcow Boolean
       triggers:
       - uuid: e777234570e74d4b8832dca84073f439
-        expression: last(/Mailcow by Zabbix agent 2/mailcow.tls.submission.check)=0
+        expression: last(/Mailcow by Zabbix agent 2/mailcow.tls.submission.check)=0 and {$MAILCOW.CHECK.SUBMISSION}=1
         name: 'Mailcow: SMTP submission not reachable'
         priority: HIGH
         manual_close: 'YES'
@@ -489,7 +489,7 @@ zabbix_export:
         name: Mailcow Boolean
       triggers:
       - uuid: 3b5cc9d346274ce88a32b9579dafc74f
-        expression: last(/Mailcow by Zabbix agent 2/mailcow.tls.imaps.check)=0
+        expression: last(/Mailcow by Zabbix agent 2/mailcow.tls.imaps.check)=0 and {$MAILCOW.CHECK.IMAPS}=1
         name: 'Mailcow: IMAPS not reachable'
         priority: HIGH
         manual_close: 'YES'
@@ -884,7 +884,7 @@ zabbix_export:
         name: Mailcow Boolean
       triggers:
       - uuid: 02e855300eaf40f282cff5c28d4f29a1
-        expression: last(/Mailcow by Zabbix agent 2/mailcow.dns.dkim.exists)=0
+        expression: last(/Mailcow by Zabbix agent 2/mailcow.dns.dkim.exists)=0 and {$MAILCOW.CHECK.DKIM}=1
         name: 'Mailcow: DKIM record missing for one or more domains'
         priority: HIGH
         manual_close: 'YES'
@@ -933,7 +933,7 @@ zabbix_export:
         name: Mailcow Boolean
       triggers:
       - uuid: be366ad7a14443788eeb312c20016e20
-        expression: last(/Mailcow by Zabbix agent 2/mailcow.dns.ptr.valid)=0
+        expression: last(/Mailcow by Zabbix agent 2/mailcow.dns.ptr.valid)=0 and {$MAILCOW.CHECK.PTR}=1
         name: 'Mailcow: PTR record invalid'
         priority: HIGH
         manual_close: 'YES'
@@ -5819,6 +5819,21 @@ zabbix_export:
     - macro: '{$MAILCOW.CERT.WARN}'
       value: '14'
       description: 'Certificate expiry: warning threshold in days'
+    - macro: '{$MAILCOW.CHECK.DKIM}'
+      value: '1'
+      description: 'Set to 0 to disable the DKIM-record trigger (e.g. split-horizon DNS or a non-standard selector)'
+    - macro: '{$MAILCOW.CHECK.HTTPS}'
+      value: '1'
+      description: 'Set to 0 to disable the HTTPS-reachable trigger (e.g. TLS terminated on a reverse proxy)'
+    - macro: '{$MAILCOW.CHECK.IMAPS}'
+      value: '1'
+      description: 'Set to 0 to disable the IMAPS-reachable trigger (e.g. host behind NAT / reverse proxy)'
+    - macro: '{$MAILCOW.CHECK.PTR}'
+      value: '1'
+      description: 'Set to 0 to disable the PTR-record trigger (e.g. shared egress IP in a DMZ)'
+    - macro: '{$MAILCOW.CHECK.SUBMISSION}'
+      value: '1'
+      description: 'Set to 0 to disable the SMTP-submission-reachable trigger (e.g. host behind NAT / reverse proxy)'
     - macro: '{$MAILCOW.CONTAINER.MEM.MAX}'
       value: '25'
       description: Container memory usage that triggers a problem, in percent of host memory
