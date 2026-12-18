@@ -5,15 +5,16 @@
 ## v1.3.6 (2026-12-17)
 
 ### Added — per-check trigger toggles for reverse-proxy / DMZ setups
-- Five new user macros silence availability / DNS triggers that do not apply to
+- Six new user macros silence availability / DNS triggers that do not apply to
   a given topology, without disabling items or hand-editing triggers:
   `{$MAILCOW.CHECK.HTTPS}`, `{$MAILCOW.CHECK.IMAPS}`, `{$MAILCOW.CHECK.SUBMISSION}`,
-  `{$MAILCOW.CHECK.DKIM}` and `{$MAILCOW.CHECK.PTR}` (all default `1` = enabled).
+  `{$MAILCOW.CHECK.DKIM}`, `{$MAILCOW.CHECK.PTR}` and `{$MAILCOW.CHECK.UI}` (all default `1` = enabled).
   Each trigger expression now reads `…=0 and {$MAILCOW.CHECK.X}=1`; set a macro to
   `0` on a host and the matching trigger (HTTPS / IMAPS / SMTP-submission not
-  reachable, DKIM record missing, PTR invalid) no longer fires. Useful when TLS is
-  terminated on a reverse proxy, the host sits behind NAT, or split-horizon DNS /
-  a shared egress IP make these host-local probes report false positives.
+  reachable, DKIM record missing, PTR invalid, Web UI not accessible) no longer
+  fires. Useful when TLS is terminated on a reverse proxy, the host sits behind
+  NAT, or split-horizon DNS / a shared egress IP make these host-local probes
+  report false positives.
 - Defaults are unchanged (`1`), so existing installations behave exactly as before.
 
 ## v1.3.5 (2026-07-16)

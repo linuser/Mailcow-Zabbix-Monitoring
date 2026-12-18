@@ -513,7 +513,7 @@ zabbix_export:
         name: Mailcow Boolean
       triggers:
       - uuid: 48030a12075b48a288ed825ce69a08a0
-        expression: last(/Mailcow by Zabbix agent 2/mailcow.ui.check)=0
+        expression: last(/Mailcow by Zabbix agent 2/mailcow.ui.check)=0 and {$MAILCOW.CHECK.UI}=1
         name: 'Mailcow: Web UI not accessible'
         priority: HIGH
         manual_close: 'YES'
@@ -5834,6 +5834,9 @@ zabbix_export:
     - macro: '{$MAILCOW.CHECK.SUBMISSION}'
       value: '1'
       description: 'Set to 0 to disable the SMTP-submission-reachable trigger (e.g. host behind NAT / reverse proxy)'
+    - macro: '{$MAILCOW.CHECK.UI}'
+      value: '1'
+      description: 'Set to 0 to disable the Web-UI-accessible trigger (e.g. UI served through a reverse proxy)'
     - macro: '{$MAILCOW.CONTAINER.MEM.MAX}'
       value: '25'
       description: Container memory usage that triggers a problem, in percent of host memory
